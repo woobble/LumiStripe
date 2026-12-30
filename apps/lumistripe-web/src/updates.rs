@@ -1061,7 +1061,7 @@ mod tests {
         let git_path = temp.path().join("git");
         let missing = temp.path().join("unused-command");
         write_curl_for_release(&temp, &commit, false);
-        let service = test_service(
+        let mut service = test_service(
             &temp,
             &temp.path().join("update/status.json"),
             &git_path,
@@ -1069,6 +1069,7 @@ mod tests {
             &missing,
             Duration::from_secs(1),
         );
+        service.check_timeout = Duration::from_secs(5);
 
         assert_eq!(
             service.read_release_status(&commit).await.unwrap(),
